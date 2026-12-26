@@ -324,14 +324,15 @@ const Home = () => {
         <div>
           <span className="text-[11px] font-extrabold font-alt tracking-widest text-kicker">HOW IT WORKS</span>
           <h2 className="mt-4 font-display text-4xl font-extrabold leading-tight tracking-tight">
-            From first ring
-            to next step.
+            {/* From first ring */}
+            From customer's call
+            to the next step.
           </h2>
         </div>
         <p className="text-sm leading-relaxed text-muted">
           First Ring Support helps businesses handle inbound calls with an AI
           receptionist that follows your instructions, captures the details and routes
-          the conversation to the right next step.
+          the conversation to the proper next step.
         </p>
       </section>
 
