@@ -1,11 +1,6 @@
-// src/components/layout/Footer.jsx
-import { useEffect, useState } from "react";
+import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import {
-  PhoneCall, Bot, CalendarCheck, ShieldCheck, ArrowUpRight,
-  Mail, MapPin, Phone, CheckCircle2,
-  XCircle, Loader2,
-} from "lucide-react";
+import { ArrowUpRight, Loader2, CheckCircle2, XCircle, ShieldCheck, MapPin, Mail } from "lucide-react";
 
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5555";
 
@@ -52,6 +47,7 @@ const LEGAL_LINKS = [
 const Footer = () => {
   const [apiStatus, setApiStatus] = useState("checking");
   const [year] = useState(() => new Date().getFullYear());
+  void year;
 
   useEffect(() => {
     let cancelled = false;
@@ -76,6 +72,7 @@ const Footer = () => {
     degraded: { label: "Degraded performance",   dot: "bg-amber-400",  Icon: CheckCircle2 },
     offline:  { label: "Status unavailable",     dot: "bg-rose-400",   Icon: XCircle },
   }[apiStatus];
+  void statusMeta;
 
   return (
     <footer className="bg-navy text-white border-t border-line">
@@ -102,7 +99,7 @@ const Footer = () => {
                 <ShieldCheck size={13} />
                 <span>SOC 2 Type II • GDPR ready</span>
               </span>
-              <span className="inline-flex items-center gap-1.5">
+              <span className="inline-flex md:hidden items-center gap-1.5">
                 <MapPin size={13} className="text-yellow" />
                 <span className="text-white font-semibold"> Texas, USA</span>
               </span>

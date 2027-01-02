@@ -8,14 +8,18 @@ scripts
 scripts/
 
 
-.env
-.env.example
+
+# .env
 .env.local
+.env.example
+!.env.example
+!**/.env.example
 
 
 backups
 backups/
 
+notes.md
 Agents.md
 ProductRequirementsDocument.md
 First_Ring_Support_Product_Requirements_Document.pdf

@@ -4,18 +4,31 @@
   "version": "1.0.0",
   "description": "",
   "type": "module",
+  "workspaces": [
+    "client",
+    "server"
+  ],
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "concurrently \"cd client && npm run dev\" \"cd server && npm run server\"",
+    "start": "concurrently -n client,server \"npm run dev --workspace=client\" \"npm run server --workspace=server\"",
     "dev": "cd client && npm run dev",
-    "server": "cd server && npm run server",
+    "server": " cd server && npm run server",
+    "seed:admin": "npm --prefix server run seed:admin",
+    "lint": "npm run lint --workspace=client && npm run lint --workspace=server",
+    "format": "prettier --write package.json README.md docs/**/*.md server/**/*.js client/src/App.jsx client/src/config/api.js client/src/components/Footer.jsx client/src/components/Header.jsx client/src/components/ProtectedRoute.jsx client/src/layouts/DashboardLayout.jsx client/src/pages/About.jsx client/src/pages/AppOverview.jsx client/src/pages/EditBook.jsx client/src/pages/ForgotPassword.jsx client/src/pages/Login.jsx client/src/pages/Register.jsx client/src/pages/ResetPassword.jsx client/src/pages/VerifyEmail.jsx client/src/services/authService.js",
+    "format:check": "prettier --check package.json README.md docs/**/*.md server/**/*.js client/src/App.jsx client/src/config/api.js client/src/components/Footer.jsx client/src/components/Header.jsx client/src/components/ProtectedRoute.jsx client/src/layouts/DashboardLayout.jsx client/src/pages/About.jsx client/src/pages/AppOverview.jsx client/src/pages/EditBook.jsx client/src/pages/ForgotPassword.jsx client/src/pages/Login.jsx client/src/pages/Register.jsx client/src/pages/ResetPassword.jsx client/src/pages/VerifyEmail.jsx client/src/services/authService.js",
+    "test": "npm run test --workspace=server",
+    "build": "npm run build --workspace=client",
+    "check": "npm run lint && npm run format:check && npm run test && npm run build",
     "push": "git add . && git commit -m \"Push\" && git push"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "devDependencies": {
-    "concurrently": "^9.1.2"
+    "concurrently": "^9.1.2",
+    "eslint": "^9.21.0",
+    "globals": "^15.15.0",
+    "prettier": "^3.5.3"
   },
   "optionalDependencies": {
     "@rollup/rollup-linux-x64-gnu": "*"
